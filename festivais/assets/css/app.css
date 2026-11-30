@@ -1,0 +1,148 @@
+/* =====================================================================
+   Tema do site (complementa o Bootstrap 5.3)
+   Cores principais: roxo #6f2dbd e magenta #e0457b
+   ===================================================================== */
+:root {
+  --fest-roxo: #6f2dbd;
+  --fest-roxo-escuro: #4b1d8f;
+  --fest-magenta: #e0457b;
+  --fest-gradiente: linear-gradient(120deg, #3d1678 0%, #6f2dbd 45%, #b8338f 75%, #e0457b 100%);
+  --bs-primary: #6f2dbd;
+  --bs-primary-rgb: 111, 45, 189;
+  --bs-link-color: #6f2dbd;
+  --bs-link-color-rgb: 111, 45, 189;
+  --bs-link-hover-color: #4b1d8f;
+  --bs-link-hover-color-rgb: 75, 29, 143;
+  --bs-body-bg: #f7f5fb;
+  --bs-border-radius: .6rem;
+  --bs-focus-ring-color: rgba(111, 45, 189, .25);
+}
+body { font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+h1, h2, h3, .h1, .h2, .h3, .navbar-brand, .display-titulo { font-family: "Poppins", "Inter", system-ui, sans-serif; letter-spacing: -.01em; }
+
+/* ---- Componentes do Bootstrap com as cores do tema ---- */
+.btn-primary {
+  --bs-btn-bg: #6f2dbd; --bs-btn-border-color: #6f2dbd;
+  --bs-btn-hover-bg: #5a22a0; --bs-btn-hover-border-color: #5a22a0;
+  --bs-btn-active-bg: #4b1d8f; --bs-btn-active-border-color: #4b1d8f;
+  --bs-btn-disabled-bg: #6f2dbd; --bs-btn-disabled-border-color: #6f2dbd;
+  --bs-btn-focus-shadow-rgb: 111, 45, 189;
+}
+.btn-outline-primary {
+  --bs-btn-color: #6f2dbd; --bs-btn-border-color: #6f2dbd;
+  --bs-btn-hover-bg: #6f2dbd; --bs-btn-hover-border-color: #6f2dbd;
+  --bs-btn-active-bg: #5a22a0; --bs-btn-active-border-color: #5a22a0;
+  --bs-btn-focus-shadow-rgb: 111, 45, 189;
+}
+.nav-pills { --bs-nav-pills-link-active-bg: #6f2dbd; }
+.nav-link { --bs-nav-link-color: #6f2dbd; --bs-nav-link-hover-color: #4b1d8f; }
+.nav-tabs .nav-link.active { font-weight: 600; }
+.pagination { --bs-pagination-color: #6f2dbd; --bs-pagination-active-bg: #6f2dbd; --bs-pagination-active-border-color: #6f2dbd; }
+.form-control:focus, .form-select:focus { border-color: #b391e6; box-shadow: 0 0 0 .25rem rgba(111, 45, 189, .18); }
+.form-check-input:checked { background-color: #6f2dbd; border-color: #6f2dbd; }
+.card { border-color: rgba(60, 20, 110, .10); box-shadow: 0 1px 2px rgba(40, 10, 80, .04); }
+.table { --bs-table-bg: transparent; }
+
+/* ---- Menu e rodapé ---- */
+.navbar-festival { background: var(--fest-gradiente); box-shadow: 0 2px 12px rgba(61, 22, 120, .25); }
+.navbar-festival .navbar-brand { font-weight: 700; }
+.navbar-festival .nav-link { --bs-nav-link-color: rgba(255,255,255,.8); --bs-nav-link-hover-color: #fff; }
+.navbar-festival .nav-link.active { color: #fff !important; font-weight: 600; }
+.rodape { background: #fff; }
+
+/* ---- Notificações (flash) ---- */
+.zona-notificacoes { position: fixed; top: 4.5rem; right: 1rem; z-index: 1080; width: min(26rem, calc(100vw - 2rem)); }
+.zona-notificacoes .toast { border: 0; border-left: 4px solid var(--cor-toast, #6f2dbd); box-shadow: 0 .5rem 1.5rem rgba(40,10,80,.15); }
+
+/* ---- Página inicial ---- */
+.destaque {
+  background: var(--fest-gradiente); color: #fff; border-radius: 1.25rem;
+  padding: 2.5rem 2rem 4.5rem; position: relative; overflow: hidden;
+}
+.destaque::after {   /* "luzes de palco" */
+  content: ""; position: absolute; inset: -40% -10% auto auto; width: 28rem; height: 28rem;
+  background: radial-gradient(circle, rgba(255,255,255,.22), transparent 60%); pointer-events: none;
+}
+.destaque h1 { font-size: clamp(1.7rem, 4vw, 2.6rem); font-weight: 700; }
+.destaque .numero { font-family: "Poppins", sans-serif; font-size: 1.6rem; font-weight: 700; line-height: 1; }
+.filtros-flutuantes { margin-top: -3rem; position: relative; z-index: 2; box-shadow: 0 .75rem 2rem rgba(40,10,80,.12); }
+
+/* ---- Cartões de festival ---- */
+.cartao-festival { overflow: hidden; transition: transform .18s ease, box-shadow .18s ease; }
+.cartao-festival:hover { transform: translateY(-4px); box-shadow: 0 1rem 2rem rgba(40,10,80,.14); }
+.cartao-festival .stretched-link::after { z-index: 1; }
+.capa-festival {
+  height: 6.5rem; position: relative; color: #fff; padding: .75rem 1rem;
+  background: linear-gradient(135deg, hsl(var(--matiz), 70%, 38%), hsl(calc(var(--matiz) + 40), 75%, 55%));
+}
+.capa-festival::before {   /* padrão de ondas sonoras */
+  content: ""; position: absolute; inset: 0; opacity: .18;
+  background: repeating-linear-gradient(90deg, #fff 0 3px, transparent 3px 11px);
+  mask-image: linear-gradient(to top, #000, transparent 85%);
+}
+.bloco-data {
+  position: absolute; left: 1rem; bottom: -1.4rem; background: #fff; color: #2a1048; border-radius: .7rem;
+  min-width: 3.6rem; text-align: center; padding: .35rem .5rem; box-shadow: 0 .4rem 1rem rgba(40,10,80,.18);
+  font-family: "Poppins", sans-serif; line-height: 1.05;
+}
+.bloco-data .dia { font-size: 1.35rem; font-weight: 700; display: block; }
+.bloco-data .mes { font-size: .7rem; text-transform: uppercase; letter-spacing: .05em; color: #6f2dbd; font-weight: 600; }
+.contagem { position: absolute; right: .75rem; top: .75rem; background: rgba(0,0,0,.28); backdrop-filter: blur(4px);
+  border-radius: 2rem; padding: .2rem .65rem; font-size: .75rem; font-weight: 600; }
+.contagem.ao-vivo { background: #e0457b; }
+.cartao-festival .card-body { padding-top: 2rem; }
+
+/* ---- Detalhe do festival ---- */
+.cabecalho-festival {
+  border-radius: 1.25rem; color: #fff; padding: 2rem; position: relative; overflow: hidden;
+  background: linear-gradient(135deg, hsl(var(--matiz), 70%, 32%), hsl(calc(var(--matiz) + 40), 75%, 52%));
+}
+.cabecalho-festival::before { content: ""; position: absolute; inset: 0; opacity: .14;
+  background: repeating-linear-gradient(90deg, #fff 0 3px, transparent 3px 12px);
+  mask-image: linear-gradient(to left, #000, transparent 70%); }
+.cabecalho-festival > * { position: relative; }
+.dia-programacao { border-left: 4px solid var(--fest-roxo); }
+.hora { font-variant-numeric: tabular-nums; min-width: 6.5rem; }
+.atuacao-agora { background: rgba(224, 69, 123, .08); }
+.atuacao-passada { opacity: .55; }
+.ponto-vivo { display: inline-block; width: .55rem; height: .55rem; border-radius: 50%; background: #e0457b;
+  margin-right: .3rem; animation: pulsar 1.4s ease-in-out infinite; vertical-align: middle; }
+@keyframes pulsar { 0%, 100% { box-shadow: 0 0 0 0 rgba(224,69,123,.6); } 50% { box-shadow: 0 0 0 .45rem rgba(224,69,123,0); } }
+
+/* ---- Bilhete ---- */
+.bilhete .card { border: 0; box-shadow: 0 1rem 2.5rem rgba(40,10,80,.18); overflow: visible; }
+.bilhete .card-header { background: var(--fest-gradiente) !important; border: 0; border-radius: var(--bs-border-radius) var(--bs-border-radius) 0 0; }
+.bilhete .serrilha { position: relative; border-top: 2px dashed #d9cdee; margin: 0 1rem; }
+.bilhete .serrilha::before, .bilhete .serrilha::after { content: ""; position: absolute; top: -.85rem; width: 1.6rem; height: 1.6rem;
+  border-radius: 50%; background: var(--bs-body-bg); }
+.bilhete .serrilha::before { left: -1.9rem; }
+.bilhete .serrilha::after { right: -1.9rem; }
+
+/* ---- Validação de entradas (Staff) ---- */
+#resultado { transition: border-color .2s; }
+#resultado.flash-ok { animation: flash-verde .9s ease; }
+#resultado.flash-erro { animation: flash-vermelho .9s ease; }
+@keyframes flash-verde { 0% { background: #c9f2d7; } 100% { background: #fff; } }
+@keyframes flash-vermelho { 0%, 30%, 60% { background: #ffd3dc; } 15%, 45%, 100% { background: #fff; } }
+
+/* ---- Indicadores ---- */
+.cartao-indicador { border: 0; background: #fff; position: relative; overflow: hidden; }
+.cartao-indicador::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--fest-gradiente); }
+
+/* ---- Comum ---- */
+#resultados.a-carregar { opacity: .5; pointer-events: none; }
+.form-auth { max-width: 28rem; }
+main { animation: aparecer .25s ease-out; }
+@keyframes aparecer { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* Impressão do bilhete (UC13): só o bilhete */
+@media print {
+  nav.navbar, footer, .nao-imprimir, .alert, .zona-notificacoes { display: none !important; }
+  body { background: #fff; }
+  .bilhete .card { box-shadow: none !important; border: 1px solid #000; }
+  .bilhete .card-header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

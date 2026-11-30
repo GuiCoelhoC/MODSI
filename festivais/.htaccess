@@ -1,0 +1,3 @@
+# Página inicial e listagem de pastas
+DirectoryIndex index.php
+Options -Indexes

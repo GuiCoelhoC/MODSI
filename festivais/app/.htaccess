@@ -1,0 +1,2 @@
+# A pasta app/ (código, configuração e palavras-passe) nunca é servida diretamente.
+Require all denied
